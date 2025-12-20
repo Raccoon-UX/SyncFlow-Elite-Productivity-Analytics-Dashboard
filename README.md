@@ -1,17 +1,17 @@
-# 🚀 SyncFlow Elite - Premium Productivity Engine (Chrome Extension Based)
+#  SyncFlow Elite - Premium Productivity Engine (Chrome Extension Based)
 
 **SyncFlow Elite** is a sophisticated full-stack productivity analytics platform. It bridges a high-performance **Chrome Extension** with a modern **Glassmorphism Dashboard** to track, analyze, and visualize your digital workflow in real-time.
 
 ---
 
-## ✨ Key Features
+##  Key Features
 * **Real-time Activity Scanning:** Automatically captures active tab durations and switch events with millisecond precision.
 * **Smart Categorization:** An automated engine that sorts domains (e.g., GitHub, ChatGPT, Wikipedia, Claude) into 'Focus' assets.
 * **Elite UI/UX:** A fully responsive dashboard featuring a sleek Glassmorphism design with a seamless Light/Dark mode toggle.
 * **Interactive Analytics:** Powered by Chart.js to provide dynamic Focus Distribution (Doughnut) and Activity Intensity (Smooth Line Trend) charts.
 * **Granular Time Tracking:** Displays time in `h`, `m`, and `s` (seconds) to ensure total accuracy and eliminate "0m" confusion.
 
-## 🛠️ Tech Stack
+##  Tech Stack
 * **Frontend:** HTML5, Tailwind CSS, Chart.js (Data Visualization).
 * **Backend:** Node.js, Express.js.
 * **Database:** MongoDB (Activity logs and time-series data storage).
@@ -20,7 +20,7 @@
 
 ---
 
-## 📂 Project Structure
+##  Project Structure
 ```text
 /SyncFlow-Elite
 ├── /backend        # Node.js API & MongoDB Logic
@@ -28,47 +28,8 @@
 ├── /frontend       # Premium Dashboard UI
 └── README.md       # Project documentation
 
+Including Files...
 
-
-
-
-
-Aapka **SyncFlow Elite** project ab finalize ho chuka hai. GitHub par behtareen impression jamaane ke liye ye raha aapka complete, professional aur structured **README.md** file ka content.
-
-Ise copy karke apne project ki `README.md` file mein paste kar dein:
-
----
-
-# 🚀 SyncFlow Elite - AI Productivity Dashboard
-
-**SyncFlow Elite** ek premium productivity engine hai jo ek powerful **Chrome Extension** aur ek modern **Glassmorphism Dashboard** ko aapas mein connect karta hai. Ye real-time mein aapke web browsing habits ko track karta hai aur "Focus" vs "Casual" usage mein categorize karke aapka efficiency score nikaalta hai.
-
-## ✨ Features
-
-* **Real-time Scanning:** Browser extension active tab aur switch events ko turant scan karta hai.
-* **Smart Categorization:** Automated engine domains (GitHub, ChatGPT, Wikipedia, etc.) ko 'Productive' assets mein sort karta hai.
-* **Elite UI/UX:** Dashboard mein Light aur Dark mode ka support hai jo user preference ke hisaab se adjust hota hai.
-* **Visual Analytics:** Chart.js ka use karke Focus Distribution (Doughnut) aur Activity Intensity (Line) charts draw kiye gaye hain.
-* **Granular Time Tracking:** Time ko `h`, `m`, aur `s` (seconds) mein accurately dikhaya jata hai taaki 0m wala confusion na ho.
-
-## 🛠️ Tech Stack
-
-* **Frontend:** HTML5, Tailwind CSS, Chart.js (Visualization logic).
-* **Backend:** Node.js, Express.js.
-* **Database:** MongoDB (Activity logs storage).
-* **Middleware:** **CORS** (Frontend aur Extension ke beech stable communication ke liye).
-* **Extension:** Chrome Extension API (Manifest V3).
-
-## 📂 Project Structure
-
-```text
-/SyncFlow-Elite
-├── /backend        # Node.js API & MongoDB Logic
-├── /extension      # Chrome Extension (Tracking Engine)
-├── /frontend       # Glassmorphism Dashboard (UI)
-└── README.md       # Project Documentation
-
-```
 /SyncFlow-Elite
 ├── /backend
 │   ├── server.js          (Main API & MongoDB Logic)
@@ -82,28 +43,37 @@ Ise copy karke apne project ki `README.md` file mein paste kar dein:
     ├── index.html         (Glassmorphism Dashboard)
     └── script.js          (Real-time Chart & Sync Logic)
 
-
 ```
 
+##  Installation & Setup
 
-## 🚀 Installation & Setup
+### 1. Backend Configuration
 
-### 1. Backend Setup
+1. **Navigate** to the backend directory:
+`cd backend`
+2. **Install Dependencies**: Run the following command to install the essential packages (Express, Mongoose, and CORS):
+`npm install express mongoose cors`
+3. **Launch the Server**: Start the API engine:
+`node server.js`
+*(The server will initialize on `http://localhost:5000`)*
 
-1. `backend` folder mein jayein: `cd backend`
-2. Dependencies install karein: `npm install express mongoose cors`
-3. Server start karein: `node server.js`
+### 2. Extension Deployment
 
-### 2. Extension Setup
+1. Open the **Chrome Browser** and navigate to `chrome://extensions/`.
+2. Enable **Developer Mode** using the toggle in the top-right corner.
+3. Click the **Load Unpacked** button.
+4. Select your project's `extension` folder from the file picker.
 
-1. Chrome browser mein `chrome://extensions/` kholein.
-2. **Developer Mode** ON karein.
-3. **Load Unpacked** par click karke `extension` folder select karein.
+### 3. Dashboard Access
 
-### 3. Dashboard View
+1. Locate the `frontend/index.html` file.
+2. Open it in any modern web browser to view your live analytics.
 
-1. `frontend/index.html` ko kisi bhi browser mein kholein.
+---
 
-## 📊 Logic & Categorization
+##  Logic & Categorization Engine
 
-Backend `focusKeywords` logic ka use karta hai. Agar domain mein keywords jaise `github`, `chatgpt`, `wikipedia`, ya `google gravity` milte hain, toh data **Productive** categorize hota hai, warna **Unproductive**.
+The system utilizes a specialized **`focusKeywords`** matching logic within the backend.
+
+* **Productive Assets**: If a visited domain contains specific keywords such as `github`, `chatgpt`, `wikipedia`, or `google gravity`, the session is automatically categorized as **Productive**.
+* **Unproductive/Casual**: Any activity on domains not matching the focus list is labeled as **Unproductive**, allowing for a clear distinction between deep work and distractions.
