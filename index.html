@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en" class="light"> <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ProTrack Elite | Theme Switcher</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        // Tailwind Config to enable Dark Mode manually
+        tailwind.config = {
+            darkMode: 'class',
+        }
+    </script>
+    <style>
+        /* Custom Transitions for Smooth Theme Change */
+        body, .card-theme { transition: background-color 0.3s ease, color 0.3s ease; }
+        .chart-wrapper { position: relative; height: 260px; width: 100%; }
+        
+        /* Toggle Switch Styling */
+        .toggle-checkbox:checked {
+            right: 0;
+            border-color: #6366f1;
+        }
+        .toggle-checkbox:checked + .toggle-label {
+            background-color: #6366f1;
+        }
+    </style>
+</head>
+<body class="min-h-screen p-6 font-sans bg-gray-100 text-slate-800 dark:bg-[#1a1b2e] dark:text-gray-200">
+
+    <div class="max-w-7xl mx-auto space-y-6">
+        
+        <nav class="flex justify-between items-center bg-white dark:bg-[#212332] p-4 rounded-xl shadow-md card-theme">
+            <div class="flex items-center gap-3">
+                <div class="bg-indigo-600 p-2 rounded-lg text-white">
+                    <i class="fa-solid fa-layer-group"></i>
+                </div>
+                <h1 class="text-xl font-bold tracking-wide">SyncFlow <span class="text-indigo-600 dark:text-indigo-400">Elite</span></h1>
+            </div>
+            
+            <div class="flex items-center gap-6">
+                <div class="hidden md:flex items-center gap-2 px-3 py-1 bg-green-500/10 rounded-full border border-green-500/20">
+                    <div class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
+                    <span class="text-xs font-bold text-green-600 dark:text-green-400 uppercase">System Live</span>
+                </div>
+
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-sun text-yellow-500 text-sm"></i>
+                    <div class="relative inline-block w-10 mr-2 align-middle select-none transition duration-200 ease-in">
+                        <input type="checkbox" name="toggle" id="themeToggle" class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-white border-4 appearance-none cursor-pointer border-gray-300 outline-none transition-all duration-300 ease-in-out"/>
+                        <label for="themeToggle" class="toggle-label block overflow-hidden h-6 rounded-full bg-gray-300 cursor-pointer"></label>
+                    </div>
+                    <i class="fa-solid fa-moon text-indigo-400 text-sm"></i>
+                </div>
+            </div>
+        </nav>
+
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+            <div class="bg-white dark:bg-[#212332] p-6 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 card-theme">
+                <p class="text-gray-500 dark:text-gray-400 text-xs font-bold uppercase">Efficiency</p>
+                <h2 id="effText" class="text-3xl font-bold text-indigo-600 dark:text-white mt-2">0%</h2>
+            </div>
+            <div class="bg-white dark:bg-[#212332] p-6 rounded-2xl shadow-sm border-b-4 border-indigo-500 card-theme">
+                <p class="text-gray-500 dark:text-gray-400 text-xs font-bold uppercase">Productive</p>
+                <h2 id="prodText" class="text-3xl font-bold text-indigo-600 dark:text-indigo-400 mt-2">0h 0m</h2>
+            </div>
+            <div class="bg-white dark:bg-[#212332] p-6 rounded-2xl shadow-sm border-b-4 border-rose-500 card-theme">
+                <p class="text-gray-500 dark:text-gray-400 text-xs font-bold uppercase">Distractions</p>
+                <h2 id="unprodText" class="text-3xl font-bold text-rose-500 dark:text-rose-400 mt-2">0h 0m</h2>
+            </div>
+            <div class="bg-white dark:bg-[#212332] p-6 rounded-2xl shadow-sm card-theme">
+                <p class="text-gray-500 dark:text-gray-400 text-xs font-bold uppercase">Status</p>
+                <h2 class="text-xl font-bold text-purple-600 dark:text-purple-400 mt-2 flex items-center gap-2">
+                    <i class="fa-solid fa-wifi"></i> Online
+                </h2>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            
+            <div class="bg-white dark:bg-[#212332] p-6 rounded-2xl shadow-sm lg:col-span-1 border border-gray-100 dark:border-gray-700 card-theme">
+                <h3 class="font-bold mb-6">Focus Split</h3>
+                <div class="chart-wrapper">
+                    <canvas id="focusChart"></canvas>
+                </div>
+            </div>
+
+            <div class="bg-white dark:bg-[#212332] p-6 rounded-2xl shadow-sm lg:col-span-2 border border-gray-100 dark:border-gray-700 card-theme">
+                <h3 class="font-bold mb-6">Activity Trend</h3>
+                <div class="chart-wrapper">
+                    <canvas id="intensityChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div class="bg-white dark:bg-[#212332] rounded-2xl shadow-sm lg:col-span-2 overflow-hidden border border-gray-100 dark:border-gray-700 card-theme">
+                <div class="p-6 border-b border-gray-100 dark:border-gray-700">
+                    <h3 class="font-bold text-sm uppercase">Top Visited Sites</h3>
+                </div>
+                <div class="overflow-x-auto p-4">
+                    <table class="w-full text-left">
+                        <thead class="text-gray-400 text-xs uppercase border-b dark:border-gray-700">
+                            <tr><th class="pb-3 pl-2">Domain</th><th class="pb-3">Time</th><th class="pb-3">Tag</th></tr>
+                        </thead>
+                        <tbody id="siteTable" class="text-sm"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="bg-gradient-to-br from-indigo-600 to-purple-700 p-6 rounded-2xl shadow-lg text-white">
+                <h3 class="font-bold mb-4"><i class="fa-solid fa-wand-magic-sparkles text-yellow-300"></i> AI Insight</h3>
+                <p class="text-sm text-indigo-100 leading-relaxed">
+                    Switching to Dark Mode can reduce eye strain in low-light environments. Your productivity is stable!
+                </p>
+                <div class="mt-6 bg-white/10 rounded-lg p-3 text-xs">
+                    "Consistency is key."
+                </div>
+            </div>
+        </div>
+
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
